@@ -1,38 +1,147 @@
+:root {
+  --bg-color: #282c34;
+  --text-color: #f0f0f0;
+  --card-bg: #404652;
+  --primary-color: #61dafb;
+  --disabled-color: #777;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
 .App {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app-header {
+  background-color: #20232a;
+  padding: 20px;
+  border-bottom: 2px solid var(--primary-color);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.app-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.game-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.recursos-container {
   display: flex;
-  flex-direction: column;
+  justify-content: space-around;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.recurso-card {
+  background-color: var(--card-bg);
+  padding: 15px;
+  border-radius: 8px;
+  flex: 1;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.recurso-card h2 {
+  margin: 0 0 10px 0;
+  color: var(--primary-color);
+}
+
+.recurso-card p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.acao-container {
+  margin-bottom: 30px;
+}
+
+.clique-btn {
+  padding: 15px 30px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: var(--primary-color);
+  color: #20232a;
+  border: none;
+  border-radius: 8px;
+  transition: transform 0.1s ease;
+}
+
+.clique-btn:active {
+  transform: scale(0.95);
+}
+
+.geradores-container h2 {
+  border-bottom: 1px solid var(--text-color);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.gerador-card {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  margin-bottom: 15px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  text-align: left;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.App-link {
-  color: #61dafb;
+.gerador-card.disabled {
+  opacity: 0.6;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.gerador-info .descricao {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 5px;
+}
+
+.gerador-info h3, .gerador-info p {
+  margin: 0 0 5px 0;
+}
+
+.gerador-compra {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.gerador-compra .quantidade {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  min-width: 50px;
+  text-align: right;
+}
+
+.gerador-compra button {
+  padding: 10px 15px;
+  font-size: 1rem;
+  cursor: pointer;
+  background-color: #5c6270;
+  border: none;
+  border-radius: 5px;
+  color: var(--text-color);
+}
+
+.gerador-compra button:not(:disabled) {
+  background-color: #3cae40;
+}
+
+.gerador-compra button:disabled {
+  cursor: not-allowed;
+  background-color: #444;
 }
